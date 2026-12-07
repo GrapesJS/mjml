@@ -117,6 +117,8 @@ const plugin: Plugin<PluginOptions> = (editor, opt = {}) => {
     });
 
     const style = document.createElement('style');
+    // `cspNonce`: Content-Security-Policy nonce option, missing from the types of older grapesjs versions
+    style.nonce = (config as { cspNonce?: string }).cspNonce ?? '';
     style.innerText = cssString;
     document.head.appendChild(style);
   }

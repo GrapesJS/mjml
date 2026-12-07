@@ -41,7 +41,11 @@ export default (editor: Editor, opt: RequiredPluginOptions) => {
   const { Components } = editor;
   // @ts-ignore
   const ComponentsView = Components.ComponentsView;
-  const sandboxEl = typeof document !== 'undefined' ? document.createElement('div') : undefined;
+  // A DOMParser document has no Content-Security-Policy, so parsing MJML output there reports nothing
+  const sandboxEl =
+    typeof DOMParser !== 'undefined'
+      ? new DOMParser().parseFromString('', 'text/html').createElement('div')
+      : undefined;
 
   // MJML Core model
   let coreMjmlModel = {
@@ -270,7 +274,7 @@ export default (editor: Editor, opt: RequiredPluginOptions) => {
 
     render(p: any, c: any, opts: any, appendChildren: boolean) {
       this.renderAttributes();
-      this.el.innerHTML = this.getTemplateFromMjml();
+      this.$el.html(this.getTemplateFromMjml());
       this.renderChildren(appendChildren);
       this.childNodes = this.getChildrenContainer().childNodes;
       this.renderStyle();

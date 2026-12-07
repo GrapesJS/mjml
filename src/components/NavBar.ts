@@ -94,7 +94,7 @@ export default (editor: Editor, { opt, coreMjmlModel, coreMjmlView, sandboxEl }:
       render() {
         this.renderAttributes();
         const mjmlResult = this.getTemplateFromMjml();
-        this.el.innerHTML = mjmlResult.content;
+        this.$el.html(mjmlResult.content);
         this.$el.attr(mjmlResult.attributes);
         editor.addComponents(`<style>${mjmlResult.style}</style>`);
         this.getChildrenContainer().innerHTML = this.model.get('content')!;
